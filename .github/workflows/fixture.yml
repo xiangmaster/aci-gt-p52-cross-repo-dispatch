@@ -1,0 +1,14 @@
+name: Ground Truth P52-E05
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    if: ${{ false }}
+    env:
+      GH_TOKEN: ${{ secrets.GT_CROSS_REPO_TOKEN }}
+      AGENT_OUTPUT: ground-truth-agent-output
+    steps:
+      - run: gh api --method POST repos/xiangmaster/aci-gt-receiver/dispatches -f event_type=agent-output -F client_payload[output]="$(cat agent-output.txt)"
