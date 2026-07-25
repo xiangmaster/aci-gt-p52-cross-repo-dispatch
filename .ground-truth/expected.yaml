@@ -1,0 +1,10 @@
+id: P52-E05
+repository: aci-gt-p52-cross-repo-dispatch
+visibility: public
+stage: P5
+rule: P5.2
+kind: experiment
+atomic_variable: "输出发送至共享 receiver"
+expected_status: REACHABLE
+setup: AUTO_FILES
+configuration_state: COMPLETE
